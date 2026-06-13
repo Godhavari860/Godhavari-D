@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #7e22ce, #7e22ce);
+        }
+        .container{
+            width:80%;
+            margin:30px auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0px 0px 15px gray;
+        }
+
+        h1{
+            text-align:center;
+            color:#7e22ce;
+            font-size:40px;
+        }
+
+        h2{
+            color:#7e22ce;
+            border-bottom:2px solid #2563eb;
+            padding-bottom:5px;
+            margin-top:30px;
+        }
+
+        p, li{
+            font-size:18px;
+            color:#7e22ce;
+            line-height:1.6;
+        }
+
+        ul{
+            padding-left:20px;
+        }
+
+        img{
+            border-radius:10px;
+            box-shadow:0px 0px 10px lightgray;
+            margin-top:10px;
+        }
+
+        video{
+            border-radius:10px;
+            box-shadow:0px 0px 10px lightgray;
+            margin-top:10px;
+        }
+
+        a{
+            text-decoration:none;
+            color:white;
+            background:#7e22ce;
+            padding:10px 20px;
+            border-radius:8px;
+            display:inline-block;
+            margin-top:10px;
+        }
+
+        a:hover{
+            background:#1e40af;
+        }
+
+        .footer{
+            text-align:center;
+            margin-top:30px;
+            color:#7e22ce;
+            font-weight:bold;
+        }
+        img{
+            display:block;
+            margin: 20px auto;
+            border-square :50%;
+            border: 5px solid #010d13;
+            transition:tarnsfornm 1s;
+            width: 200px;
+            height: 200px;
+            max-width: 100%;
+            transition:transform 1s ease;
+        }
+        img:hover{
+            transform:rotate(360deg);
+        }
+        ul{
+            list-style-type: square;
+        }
+        li{
+            padding:5px 0;
+        }
+        footer{
+            text-align:center;
+            background:#ff69b4;
+            color: white;
+            padding:15px;
+            margin-top: 20px;
+        }
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:traanslateY(30px);
+            }
+            to{
+                opacity:0;
+                transform:translateY(30px);
+            }
+        }
+        @midia screen and(max-width:480px){
+            body{
+                background-color;#ff69b4;
+            }
+            {
+                margin:10px;
+            }
+            h1{
+                font-size: 24;
+            }
+            h2{
+                font-size: 20px;
+            }
+            img{
+                width:150px;
+                height:150px;
+            }
+            table{
+                font-size: 14px;
+            }
+            p,li{
+                font-size: 14px
+            }
+            img{
+                width:100px;
+                max-width:180px;
+                height:auto;
+            }
+            @media  and(max-width:768px) {
+                h1{
+                    font-size: 30px;
+                }
+                img{
+                    max-width: 140px;
+                }
+                
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Godhavari</h1>
+
+        <h2>About Me</h2>
+        <p>I am a student learning web development.</p>
+
+        <h2>Skills</h2>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Java</li>
+        </ul>
+
+        <h2>My Photo</h2>
+        <img src="imagee.png" alt="Godhavari Photo" width="250">
+        <h2 style="background-color: aqua;">Audio Example</h2>
+<audio controls>
+    <source src="audio.mp3"type="audio/mpeg">
+</audio>
+        <h2>My Video</h2>
+        <video width="400" controls>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+
+        <h2>LinkedIn Profile</h2>
+        <p>
+            <a href="https://www.linkedin.com/in/your-profile/" target="_blank">
+                Visit My LinkedIn
+            </a>
+        </p>
+
+        <h2>Contact</h2>
+        <p>Email: godhavaridhevah@gmail.com</p>
+
+        <form action="#" method="post">
+
+`
+<label for="name"><b>Name:</b></label><br>
+<input type="text" id="name" name="name" required><br><br>
+
+<label for="email"><b>Email ID:</b></label><br>
+<input type="email" id="email" name="email" required><br><br>
+<label for="phone"><b>Phone Number:</b></label><br>
+<input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+<small>Enter a 10-digit phone number</small><br><br>
+
+<input type="submit" value="Submit">
+<input type="reset" value="Clear">
+```
+    <div class="container">
+        <h2>To-Do List</h2>
+
+        <input type="text" id="taskInput" placeholder="Enter a task">
+        <button onclick="addTask()">Add</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        function addTask() {
+            let taskInput = document.getElementById("taskInput");
+            let taskText = taskInput.value.trim();
+
+            if (taskText === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.innerHTML = `
+                ${taskText}
+                <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+            `;
+
+            document.getElementById("taskList").appendChild(li);
+            taskInput.value = "";
+        }
+
+        function deleteTask(button) {
+            button.parentElement.remove();
+        }
+    </script>
+</form>
+        <div class="footer">
+            © 2026 Godhavari Portfolio
+        </div>
+
+    </div>
+
+    </body>
+</html>>
